@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="EDUCPro – Plateforme éducative pour apprendre la physique, les mathématiques et les sciences avec rigueur et innovation.">
+<meta name="keywords" content="EDUCPro, éducation, physique, mathématiques, sciences, cours en ligne, ressources éducatives">
+<meta name="author" content="EDUCPro">
+<link rel="canonical" href="https://www.educpro.com/">
+
+<!-- Favicon -->
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+
+<!-- Open Graph pour réseaux sociaux -->
+<meta property="og:title" content="EDUCPro – Plateforme éducative">
+<meta property="og:description" content="Apprenez la physique, les mathématiques et les sciences sur EDUCPro.">
+<meta property="og:image" content="https://www.educpro.com/og-image.png">
+<meta property="og:url" content="https://www.educpro.com/">
+<meta property="og:type" content="website">
+
+<title>EDUCPro – Plateforme éducative</title>
+
+<style>
+/* ======== STYLE GLOBAL ======== */
+body {
+    margin:0;
+    font-family:"Segoe UI", Arial, sans-serif;
+    background:#eef2f7;
+    color:#1e1e1e;
+    line-height:1.6;
+    scroll-behavior:smooth;
+    overflow-x:hidden;
+}
+
+/* ======== HEADER ======== */
+header {
+    background: linear-gradient(135deg, #0d47a1, #1976d2);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color:white;
+    padding:60px 20px 40px;
+    text-align:center;
+    position:sticky;
+    top:0;
+    z-index:100;
+    box-shadow:0 4px 15px rgba(0,0,0,0.1);
+    background-attachment: fixed;
+    border-radius:0 0 30px 30px;
+    transition: transform 0.2s ease-out;
+}
+@keyframes gradientBG {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+header .logo-title {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+}
+header .logo {
+    width:40px;
+    height:40px;
+    background:#fff;
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    transition: transform 0.3s;
+}
+header .logo:hover { transform: rotate(15deg); }
+header h1 {
+    margin:0;
+    font-size:36px;
+    letter-spacing:2px;
+    transition: all 0.3s;
+}
+header h1:hover {
+    color:#ffeb3b;
+    transform: scale(1.1) rotate(-2deg);
+    text-shadow:2px 2px 6px rgba(0,0,0,0.3);
+}
+header p { font-size:14px; opacity:0.9; transition: color 0.3s; }
+
+nav { margin-top:15px; }
+nav a {
+    display:inline-block;
+    margin:5px 8px;
+    padding:8px 16px;
+    color:white;
+    text-decoration:none;
+    border-radius:25px;
+    cursor:pointer;
+    transition:0.3s, background 0.6s, box-shadow 0.3s;
+    background: linear-gradient(45deg, #0d47a1, #1976d2);
+    background-size: 200% 200%;
+}
+nav a:hover {
+    background-position: right center;
+    background:#ffeb3b;
+    color:#0d47a1;
+    transform:scale(1.1);
+    box-shadow:0 4px 15px rgba(0,0,0,0.2);
+}
+
+.hamburger {
+    display:none;
+    cursor:pointer;
+    font-size:28px;
+    position:absolute;
+    right:20px;
+    top:25px;
+    z-index:101;
+}
+
+/* ======== SECTIONS ======== */
+section {
+    max-width:1000px;
+    margin:50px auto;
+    padding:40px 20px;
+    display:none;
+    opacity:0;
+    transform: translateY(50px);
+    transition: all 0.8s ease, transform 0.5s;
+    background:#eef2f7;
+    border-radius:15px;
+}
+section.active { display:block; opacity:1; transform:translateY(0); }
+
+.cards {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+    margin-top:30px;
+}
+
+.card {
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    opacity:0;
+    transform: translateY(30px);
+    transition: all 0.6s ease, transform 0.3s;
+    text-align:center;
+}
+.card.visible { opacity:1; transform: translateY(0); }
+.card:hover { transform: translateY(-5px) scale(1.05); box-shadow:0 20px 40px rgba(0,0,0,0.2);}
+.card h3 { margin-top:0; color:#0d47a1; transition: color 0.3s; }
+.card:hover h3 { color:#ffeb3b; }
+
+/* EMOJIS ANIMÉS */
+.card h3 span {
+    display:inline-block;
+    transition: transform 0.3s;
+    animation: pulse 2s infinite;
+}
+.card h3 span:hover { transform: rotate(20deg) scale(1.2); }
+@keyframes pulse {0%,100%{transform:scale(1);}50%{transform:scale(1.15);}}
+
+/* PARAGRAPHES AU SCROLL */
+p {
+    opacity:0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+}
+p.visible { opacity:1; transform: translateY(0); }
+
+/* TITRES H2 AU SCROLL */
+h2 {
+    opacity:0;
+    transform: translateX(-50px);
+    transition: all 0.8s ease;
+}
+h2.visible { opacity:1; transform: translateX(0); }
+
+/* FOOTER */
+footer {
+    background:#111;
+    color:#aaa;
+    text-align:center;
+    padding:20px;
+    font-size:14px;
+    margin-top:50px;
+}
+
+/* FORMULAIRES */
+form { display:flex; flex-direction:column; gap:18px; margin-top:20px; }
+form input, form textarea {
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    font-size:14px;
+    transition:border 0.3s, box-shadow 0.3s, background 0.6s;
+}
+form input:focus, form textarea:focus {
+    border-color:#0d47a1;
+    box-shadow:0 0 8px rgba(13,71,161,0.3);
+    outline:none;
+    background:#f0f8ff;
+}
+form button {
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s, transform 0.3s, background 1s;
+    background: linear-gradient(45deg,#0d47a1,#1976d2,#0d47a1);
+    background-size:300% 300%;
+    color:white;
+    animation: gradientButton 5s ease infinite;
+}
+form button:hover { transform: scale(1.05); box-shadow:0 5px 15px rgba(0,0,0,0.3); }
+@keyframes gradientButton {0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+
+@media(max-width:768px){
+    nav{ display:none; }
+    nav.active{ display:flex; flex-direction:column; gap:10px; background:#0d47a1; padding:20px; border-radius:15px; position:absolute; right:20px; top:70px; }
+    .hamburger{ display:block; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo-title">
+        <div class="logo"></div>
+        <h1>EDUCPro</h1>
+    </div>
+    <p>Former aujourd’hui, transformer demain</p>
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+    <nav id="navMenu">
+        <a onclick="showPage('accueil')">Accueil</a>
+        <a onclick="showPage('apropos')">À propos</a>
+        <a onclick="showPage('cours')">Cours</a>
+        <a onclick="showPage('ressources')">Ressources</a>
+        <a onclick="showPage('blog')">Blog</a>
+        <a onclick="showPage('contact')">Contact</a>
+    </nav>
+</header>
+
+<section id="accueil" class="active">
+    <h2>Bienvenue sur EDUCPro</h2>
+    <p>EDUCPro est une plateforme éducative pour apprendre, progresser et innover.</p>
+    <div class="cards">
+        <div class="card"><h3><span>📘</span> Cours</h3><p>Physique, mathématiques et sciences expliquées clairement.</p></div>
+        <div class="card"><h3><span>🧠</span> Ressources</h3><p>Fiches, exercices et supports téléchargeables.</p></div>
+        <div class="card"><h3><span>🚀</span> Excellence</h3><p>Une approche professionnelle pour préparer l’avenir.</p></div>
+    </div>
+</section>
+
+<section id="apropos">
+    <h2>À propos d’EDUCPro</h2>
+    <p>Notre mission est de diffuser le savoir scientifique et former des générations innovantes et rigoureuses.</p>
+</section>
+
+<section id="cours">
+    <h2>Nos Cours</h2>
+    <p>Découvrez tous nos cours structurés pour faciliter l’apprentissage et la compréhension.</p>
+</section>
+
+<section id="ressources">
+    <h2>Ressources</h2>
+    <p>Téléchargez des fiches, exercices et documents utiles pour vos études.</p>
+</section>
+
+<section id="blog">
+    <h2>Blog</h2>
+    <p>Articles, conseils et actualités pour enrichir vos connaissances.</p>
+</section>
+
+<section id="contact">
+    <h2>Contactez-nous</h2>
+    <p>Envoyez-nous un message, nous vous répondrons rapidement.</p>
+    <form action="https://formspree.io/f/TON_ID" method="POST">
+        <input type="text" name="name" placeholder="Votre nom" required>
+        <input type="email" name="email" placeholder="Votre email" required>
+        <textarea name="message" placeholder="Votre message" rows="5" required></textarea>
+        <button type="submit">Envoyer</button>
+    </form>
+</section>
+
+<footer>
+    © 2026 – EDUCPro • L’éducation avec rigueur et vision
+</footer>
+
+<script>
+const navMenu = document.getElementById('navMenu');
+
+function showPage(id){
+    document.querySelectorAll('section').forEach(sec=>sec.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    if(window.innerWidth<768) toggleMenu(false);
+    revealAll();
+}
+
+function toggleMenu(forceClose){
+    if(forceClose===false){ navMenu.classList.remove('active'); return; }
+    navMenu.classList.toggle('active');
+}
+
+function revealAll(){
+    document.querySelectorAll('.card').forEach((card,i)=>setTimeout(()=>card.classList.add('visible'), i*150));
+    document.querySelectorAll('p').forEach(p=>{if(p.getBoundingClientRect().top<window.innerHeight-50)p.classList.add('visible');});
+    document.querySelectorAll('h2').forEach(h2=>{if(h2.getBoundingClientRect().top<window.innerHeight-50)h2.classList.add('visible');});
+}
+
+// PARALLAXE HEADER AU SCROLL
+window.addEventListener('scroll',()=>{
+    const scroll = window.scrollY;
+    document.querySelector('header').style.transform = `translateY(${scroll*0.2}px)`;
+    document.querySelectorAll('section').forEach(sec=>{
+        sec.style.transform = `translateY(${50 - scroll*0.05}px)`;
+    });
+    revealAll();
+});
+
+window.onload = ()=>{ revealAll(); };
+</script>
+
+</body>
+</html>
